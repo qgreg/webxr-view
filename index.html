@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,31 +8,34 @@
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div id="ui-layer">
         <h1>360° Image Viewer</h1>
         <p>Upload an equirectangular image to view it in VR.</p>
         <input type="file" id="file-upload" accept="image/*">
+        <img id="preview"
+            style="display: none; width: 100%; margin-top: 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);">
     </div>
 
     <a-scene>
         <a-assets>
-            <img id="sky-texture" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/city.jpg" crossorigin="anonymous">
+            <img id="sky-texture" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/city.jpg"
+                crossorigin="anonymous">
         </a-assets>
         <a-sky src="#sky-texture" rotation="0 -130 0"></a-sky>
-        
+
         <!-- Camera with cursor for interaction if needed later -->
-        <a-entity camera look-controls>
-            <a-cursor
-                id="cursor"
+        <a-entity camera="fov: 80" look-controls>
+            <a-cursor id="cursor"
                 animation__click="property: scale; startEvents: click; from: 0.1 0.1 0.1; to: 1 1 1; dur: 150"
                 animation__fusing="property: fusing; startEvents: fusing; from: 1 1 1; to: 0.1 0.1 0.1; dur: 1500"
                 event-set__mouseenter="_event: mouseenter; color: springgreen"
-                event-set__mouseleave="_event: mouseleave; color: black"
-                raycaster="objects: .link"></a-cursor>
+                event-set__mouseleave="_event: mouseleave; color: black" raycaster="objects: .link"></a-cursor>
         </a-entity>
     </a-scene>
 
     <script src="script.js"></script>
 </body>
+
 </html>
