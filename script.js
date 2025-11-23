@@ -1,7 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('file-upload');
     const uiLayer = document.getElementById('ui-layer');
+    const toggleBtn = document.getElementById('toggle-ui');
     const scene = document.querySelector('a-scene');
+
+    // Toggle UI visibility
+    toggleBtn.addEventListener('click', () => {
+        if (uiLayer.style.display === 'none') {
+            uiLayer.style.display = 'block';
+        } else {
+            uiLayer.style.display = 'none';
+        }
+    });
 
     // Handle file upload
     fileInput.addEventListener('change', (event) => {
@@ -18,6 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 preview.src = url;
                 preview.style.display = 'block';
             }
+
+            // Auto-hide UI after a short delay to let user see the preview/selection
+            // or immediately if preferred. Let's do it immediately but keep the toggle button visible.
+            uiLayer.style.display = 'none';
 
             // Update the A-Frame asset
             const skyAsset = document.getElementById('sky-texture');
@@ -45,11 +59,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Hide UI when entering VR
     scene.addEventListener('enter-vr', () => {
         uiLayer.style.display = 'none';
+        toggleBtn.style.display = 'none'; // Also hide the toggle button in VR
     });
 
     // Show UI when exiting VR
     scene.addEventListener('exit-vr', () => {
         uiLayer.style.display = 'block';
+        toggleBtn.style.display = 'flex'; // Bring back toggle button
     });
 
     // Mouse wheel zoom

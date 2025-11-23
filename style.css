@@ -58,8 +58,25 @@ input[type="file"]::file-selector-button:hover {
     background: #d12753;
 }
 
-/* Hide UI when in VR mode (A-Frame adds 'a-fullscreen' class to html/body usually, 
-   but specifically we want to hide it when entering VR. 
-   A-Frame manages the canvas, but standard DOM elements sit on top.
-   We can listen for 'enter-vr' event in JS to hide this, or use media queries if applicable,
-   but JS is safer for VR state. For now, just style. */
+/* Toggle Button Styles */
+#toggle-ui {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 101;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    transition: background 0.2s;
+}
+
+#toggle-ui:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
